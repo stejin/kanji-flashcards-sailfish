@@ -1,0 +1,73 @@
+Draft Harbour submission notes - not a store approval
+
+UI update verified on 8 December 2026
+The new ARM RPM was rebuilt, passed Harbour validation and was installed.
+The installed QML checksum matches the working version; RPM integrity passed.
+A phone capture shows Tap for details, no Reveal/Hide answer button and
+comma-separated Kun-yomi alternatives wrapping naturally. Meaning values are
+below the captured area; the matching installed QML uses the same formatting
+for On-yomi, Kun-yomi and Meaning.
+Capture: screenshots/01-flashcards.png.
+The release bundle contains this current screenshot, a validated isolated ARM
+build and a source archive generated from the release commit.
+
+Release
+harbour-kanjiflashcards 0.1.0-1, armv7hl.
+Built using SailfishOS-5.1.0.11-armv7hl SDK.
+Final build directory: build-release-armv7hl/ (separate from emulator artifacts).
+Harbour validator 1.110 passed all checks on 8 December 2026.
+The previously reported SQLite dependency error and unstripped-binary warning
+have been resolved without suppressing dependency generation or validation.
+The Qt SQLite driver is supplied by the Sailfish platform.
+
+Device verification
+The previous validated candidate was installed on Sailfish OS 5.2.0.22.
+Its application sources and QML are identical to the isolated final build.
+The final RPM has not been redeployed; an exact-package smoke test is optional.
+RPM integrity verification passed; the executable is ARM EABI5 and stripped.
+The app was restarted and its new process was confirmed running.
+The swipe animation was previously accepted by the owner on the emulator.
+This is not a claim that every feature has completed a full device QA pass.
+Host regression suites passed: 12 Qt test results and 15 Python tests.
+No AArch64 release has been built or validated for this submission.
+Only choose OS/device compatibility supported by actual testing.
+
+Suggested reviewer walkthrough
+1. Launch: confirm daily kanji and dictionary count are visible.
+2. Continue flashcards: tap a kanji to show details, then tap again to hide them.
+3. Swipe left/right: check exit/entry directions and 500 ms transitions.
+4. Check first/last-card boundaries, swipe-to-finish and rapid repeated swipes.
+5. Restart and confirm progress persists, including shuffled sessions.
+6. Create a temporary review list, add/remove a kanji, rename and delete it.
+7. Search for a kanji, a Japanese reading and an English meaning.
+8. Check legacy JLPT filters, scrolling, orientation, cover and license pages.
+9. Repeat core dictionary/study actions without network connectivity.
+10. Confirm installation and update under normal Sailjail launching.
+
+Data and licenses
+KANJIDIC2 subset downloaded 7 December 2026, version 2026-341, 13,108 characters.
+NOTICE, COPYING and dictionary license texts are included in the RPM and source.
+Refresh/recheck the snapshot before publication if the release is delayed.
+Application license: GPL-3.0-only. Dictionary subset: CC-BY-SA-4.0.
+
+Source publication blocker
+The configured GitHub repository is private with no default-branch commit.
+The app's existing Source code link therefore is not publicly usable yet.
+A source archive is staged locally with the build scripts and bundled data.
+Publish corresponding source and verify anonymous access before distributing
+this GPL binary publicly. A local source commit is being prepared; no push,
+repository visibility change, public release or store submission is included.
+
+Submission assets
+English listing, release notes and privacy text are in store/.
+Existing icons are available in 86, 108, 128 and 172 pixel PNG variants.
+screenshots/01-flashcards.png is an unmodified 1080x1920 phone capture.
+It shows a flashcard with the answer revealed and was visually reviewed;
+no notifications or personal review-list names are visible.
+Confirm the required icon and screenshot dimensions in the authenticated portal.
+A September 2026 community report describes a 1080x1920 screenshot minimum;
+the older 2013 announcement's 540x960 dimensions should not be assumed current.
+https://forum.sailfishos.org/t/screenshot-minimal-sizes-are-bigger-than-native-jp-2026/34247
+If resizing is required, preserve aspect ratio and keep unmodified originals.
+Do not upload screenshots containing notifications or personal review-list names.
+Final store account, contact, pricing and compatibility choices require the owner.

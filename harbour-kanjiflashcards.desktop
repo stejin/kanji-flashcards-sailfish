@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Kanji Flashcards
+Icon=harbour-kanjiflashcards
+Exec=harbour-kanjiflashcards
+X-Nemo-Application-Type=silica-qt5
+
+[X-Sailjail]
+OrganizationName=harbour-kanjiflashcards
+ApplicationName=harbour-kanjiflashcards
+Permissions=

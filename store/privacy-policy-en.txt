@@ -1,0 +1,31 @@
+Kanji Flashcards - Privacy Policy
+Version 0.1.0
+Updated: 8 December 2026
+
+Kanji Flashcards is an offline study application. It does not require an account
+and does not send your study data to the developer or a remote service.
+
+Data stored on your device
+The app stores your settings, study-session order, progress, and review lists
+locally in its Sailfish OS application-data directory. Searches are processed
+locally against the bundled dictionary.
+
+Network access and tracking
+The app requests no Sailjail permissions, including no Internet permission.
+It contains no advertising or analytics integration and does not implement
+cloud synchronisation or automatic dictionary downloads.
+
+External links
+The About page can open source-code and dictionary-license websites in your
+browser at your request. Those websites and your browser operate under their
+own privacy policies. The app does not attach your study data to those links.
+
+Retention and control
+Local settings and study records are retained between app launches and updates.
+You can delete individual review lists within the app. To remove all stored
+settings and study records, remove the app's local data using Sailfish OS tools.
+Uninstalling the package alone should not be assumed to erase that data.
+
+Scope
+This policy describes the app itself. Sailfish OS, device backups, the browser,
+and the application store may process information independently.

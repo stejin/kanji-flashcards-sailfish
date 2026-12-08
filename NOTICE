@@ -1,0 +1,31 @@
+Kanji Flashcards for Sailfish OS
+
+Native adaptation of Kanji Flashcards for Windows Phone.
+Original application: Copyright Steffen Lehmann, 2012.
+https://github.com/stejin/Kanji-Flashcards-for-Windows-Phone
+Sailfish application code and new icons: GNU GPL version 3; see COPYING.
+The original Windows Phone repository is maintained separately.
+
+KANJIDIC2 dictionary data
+Copyright James William Breen and the Electronic Dictionary Research and
+Development Group (EDRDG).
+https://www.edrdg.org/wiki/KANJIDIC_Project.html
+https://www.edrdg.org/edrdg/licence.html
+License: Creative Commons Attribution-ShareAlike 4.0 International.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+The source snapshot was downloaded from the official feed on 2026-12-07
+(database version 2026-341, 13,108 characters).
+https://www.edrdg.org/kanjidic/kanjidic2.xml.gz
+
+Changes: retain Japanese on/kun readings, English meanings, character literals,
+and selected metadata only; omit other languages and dictionary index systems;
+compress the subset and derive a SQLite database with Unicode-scalar keys.
+The subset and derived database are also distributed under CC BY-SA 4.0.
+No endorsement by the dictionary authors is implied. The dictionary and
+application are provided without warranty.
+
+The bundled files under licenses/ include the EDRDG statement, dictionary
+documentation and the full CC BY-SA 4.0 text. Use tools/refresh_dictionary.py
+before each release and regularly while maintaining the application to keep
+the dictionary current. Update this snapshot notice when refreshing data.

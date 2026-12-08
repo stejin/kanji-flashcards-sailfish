@@ -1,0 +1,9 @@
+Version 0.1.0 - Initial Sailfish OS release
+
+- Offline dictionary with 13,108 kanji, Japanese readings and English meanings.
+- Sequential and shuffled flashcards with saved progress.
+- Tap to reveal answers; swipe navigation with half-second slide animations.
+- Editable review lists, local lookup, daily kanji and an active cover.
+- Original pre-2010 JLPT level filters, including unclassified characters.
+
+KANJIDIC2 subset: 7 December 2026, database version 2026-341.

@@ -1,0 +1,23 @@
+name: Host tests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install Qt 5 host test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake qtbase5-dev libqt5sql5-sqlite
+      - name: Python validation
+        run: python3 -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Build and test portable backend
+        run: |
+          cmake -S . -B build-host
+          cmake --build build-host -j 2
+          ctest --test-dir build-host --output-on-failure

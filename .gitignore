@@ -1,0 +1,15 @@
+build*/
+RPMS/
+rpm/*.spec.*
+*.user
+__pycache__/
+.DS_Store
+data/kanji.sqlite
+.sfdk/
+.qmake.stash
+.qmake.cache
+Makefile
+*.o
+moc_*.cpp
+/documentation.list
+/harbour-kanjiflashcards

@@ -1,0 +1,67 @@
+{
+  "status": "prepared_not_submitted",
+  "working_tree_changes_pending": false,
+  "title": "Kanji Flashcards",
+  "package_name": "harbour-kanjiflashcards",
+  "version": "0.1.0",
+  "release": "1",
+  "architecture": "armv7hl",
+  "language": "en",
+  "suggested_category": "Education",
+  "category_requires_portal_confirmation": true,
+  "rpm": "../build-release-armv7hl/RPMS/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm",
+  "rpm_sha256": "4fa04d13ac60ba10ffe1e19f89b48c453acc0bfbfec09066d2b5107ce2f4b624",
+  "ui_verification_screenshot": "screenshots/01-flashcards.png",
+  "listing": "listing-en.txt",
+  "release_notes": "release-notes-en.txt",
+  "privacy_policy": "privacy-policy-en.txt",
+  "privacy_policy_url": null,
+  "application_license": "GPL-3.0-only",
+  "dictionary_license": "CC-BY-SA-4.0",
+  "intended_source_repository": "https://github.com/stejin/kanji-flashcards-sailfish",
+  "public_source_available": false,
+  "support_url": null,
+  "source_archive": "../build-store-submission/harbour-kanjiflashcards-0.1.0-source.tar.gz",
+  "store_icons": [
+    "../icons/86x86/harbour-kanjiflashcards.png",
+    "../icons/108x108/harbour-kanjiflashcards.png",
+    "../icons/128x128/harbour-kanjiflashcards.png",
+    "../icons/172x172/harbour-kanjiflashcards.png"
+  ],
+  "screenshots": [
+    {
+      "path": "screenshots/01-flashcards.png",
+      "caption": "Kanji flashcard with Japanese readings revealed",
+      "width": 1080,
+      "height": 1920,
+      "source": "Sailfish OS 5.2.0.22 phone capture",
+      "resized": false,
+      "reviewed_for_personal_information": true
+    }
+  ],
+  "harbour_validation": {
+    "result": "passed",
+    "date": "2026-12-08",
+    "validator_version": "1.110",
+    "sdk_target": "SailfishOS-5.1.0.11-armv7hl"
+  },
+  "device_installation": {
+    "os_version": "5.2.0.22",
+    "installed": false,
+    "previous_candidate_verified": true,
+    "tested_rpm_sha256": "554973a54053d2950b77fd7cb75618fdb70dac8a5bcd2d448be54184acf76c80",
+    "scope": "Previous candidate with identical application sources and QML; isolated final RPM not redeployed.",
+    "package_integrity": "passed",
+    "binary": "ARM EABI5, stripped",
+    "launch": "process_running"
+  },
+  "remaining_before_submission": [
+    "Optionally install the isolated final RPM for an exact-package device smoke test; the previous candidate has the same application sources and QML.",
+    "Review the selected screenshot and confirm image requirements in the live portal; add more screenshots if desired.",
+    "Publish the matching source archive or repository and verify anonymous access.",
+    "Choose a public support contact or support URL.",
+    "Publish the privacy policy and enter its URL if required by the portal.",
+    "Review listing, category, pricing and device/OS selections in Harbour.",
+    "Owner must sign in and accept developer terms; no submission has been made."
+  ]
+}

@@ -1,0 +1,37 @@
+Kanji Flashcards
+
+Short description
+Study 13,108 kanji offline with Japanese readings, English meanings and review lists.
+
+Full description
+Build your kanji vocabulary with a native Sailfish OS flashcard app that works
+offline. Study at your own pace, reveal each answer when you are ready, and keep
+characters you want to practise in your own review lists.
+
+Features
+- 13,108 kanji with Japanese on-yomi and kun-yomi readings, English meanings,
+  and stroke counts where available.
+- Swipe left for the next card and right for the previous card, with smooth
+  half-second slide transitions.
+- Tap a kanji to reveal or hide its readings and meaning.
+- Sequential or shuffled study sessions with saved progress.
+- Create, rename and delete review lists, and resume your reviews.
+- Look up kanji, Japanese readings and English meanings.
+- Discover a daily kanji and use the app's active cover.
+- No account, advertising, analytics or runtime dictionary downloads.
+
+Level filters use the original, pre-2010 JLPT levels 1-4 plus unclassified
+characters. These are not the modern JLPT N1-N5 levels.
+
+The interface and dictionary meanings are in English; readings are in Japanese.
+This is a native adaptation of Kanji Flashcards for Windows Phone by
+Steffen Lehmann (2012), maintained as a separate project.
+
+Application code: GNU GPL version 3.
+Dictionary data: KANJIDIC2, copyright James William Breen and the Electronic
+Dictionary Research and Development Group (EDRDG), licensed under
+Creative Commons Attribution-ShareAlike 4.0 International.
+The bundled dictionary is an English/Japanese subset converted to SQLite.
+EDRDG does not endorse this application.
+https://www.edrdg.org/wiki/KANJIDIC_Project.html
+https://www.edrdg.org/edrdg/licence.html
