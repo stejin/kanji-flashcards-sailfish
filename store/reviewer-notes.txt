@@ -50,13 +50,16 @@ NOTICE, COPYING and dictionary license texts are included in the RPM and source.
 Refresh/recheck the snapshot before publication if the release is delayed.
 Application license: GPL-3.0-only. Dictionary subset: CC-BY-SA-4.0.
 
-Source publication blocker
-The configured GitHub repository is private with no default-branch commit.
-The app's existing Source code link therefore is not publicly usable yet.
-A source archive is staged locally with the build scripts and bundled data.
-Publish corresponding source and verify anonymous access before distributing
-this GPL binary publicly. A local source commit is being prepared; no push,
-repository visibility change, public release or store submission is included.
+Source and account status
+The owner approved making the repository public and using GitHub Issues for support.
+The release source was pushed to main, and anonymous access was verified:
+https://github.com/stejin/kanji-flashcards-sailfish
+https://github.com/stejin/kanji-flashcards-sailfish/issues
+https://github.com/stejin/kanji-flashcards-sailfish/blob/main/store/privacy-policy-en.txt
+A source archive is also staged locally with the build scripts and bundled data.
+Harbour account authentication, any outstanding developer-terms acceptance and
+the authenticated submission form still need to be completed. The app has not
+been submitted to Harbour.
 
 Submission assets
 English listing, release notes and privacy text are in store/.

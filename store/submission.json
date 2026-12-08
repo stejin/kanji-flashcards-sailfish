@@ -15,12 +15,12 @@
   "listing": "listing-en.txt",
   "release_notes": "release-notes-en.txt",
   "privacy_policy": "privacy-policy-en.txt",
-  "privacy_policy_url": null,
+  "privacy_policy_url": "https://github.com/stejin/kanji-flashcards-sailfish/blob/main/store/privacy-policy-en.txt",
   "application_license": "GPL-3.0-only",
   "dictionary_license": "CC-BY-SA-4.0",
   "intended_source_repository": "https://github.com/stejin/kanji-flashcards-sailfish",
-  "public_source_available": false,
-  "support_url": null,
+  "public_source_available": true,
+  "support_url": "https://github.com/stejin/kanji-flashcards-sailfish/issues",
   "source_archive": "../build-store-submission/harbour-kanjiflashcards-0.1.0-source.tar.gz",
   "store_icons": [
     "../icons/86x86/harbour-kanjiflashcards.png",
@@ -58,9 +58,7 @@
   "remaining_before_submission": [
     "Optionally install the isolated final RPM for an exact-package device smoke test; the previous candidate has the same application sources and QML.",
     "Review the selected screenshot and confirm image requirements in the live portal; add more screenshots if desired.",
-    "Publish the matching source archive or repository and verify anonymous access.",
-    "Choose a public support contact or support URL.",
-    "Publish the privacy policy and enter its URL if required by the portal.",
+    "Enter the public source, GitHub Issues support and privacy policy URLs in the Harbour form.",
     "Review listing, category, pricing and device/OS selections in Harbour.",
     "Owner must sign in and accept developer terms; no submission has been made."
   ]
