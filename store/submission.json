@@ -5,12 +5,27 @@
   "package_name": "harbour-kanjiflashcards",
   "version": "0.1.0",
   "release": "1",
-  "architecture": "armv7hl",
+  "architectures": ["armv7hl", "aarch64"],
   "language": "en",
   "suggested_category": "Education",
   "category_requires_portal_confirmation": true,
-  "rpm": "../build-release-armv7hl/RPMS/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm",
-  "rpm_sha256": "4fa04d13ac60ba10ffe1e19f89b48c453acc0bfbfec09066d2b5107ce2f4b624",
+  "packages": [
+    {
+      "architecture": "armv7hl",
+      "rpm": "../build-release-armv7hl/RPMS/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm",
+      "rpm_sha256": "4fa04d13ac60ba10ffe1e19f89b48c453acc0bfbfec09066d2b5107ce2f4b624",
+      "harbour_validation": "passed",
+      "validation_log": "../build-store-submission/harbour-validation.txt"
+    },
+    {
+      "architecture": "aarch64",
+      "rpm": "../build-release-aarch64/RPMS/harbour-kanjiflashcards-0.1.0-1.aarch64.rpm",
+      "rpm_sha256": "48e73e11939d6dbc63749f0d3418ca00a39f5acf64a056a408e092f2f9eeda4e",
+      "harbour_validation": "passed",
+      "validation_log": "../build-store-submission/harbour-validation-aarch64.txt",
+      "runtime_tested": false
+    }
+  ],
   "ui_verification_screenshot": "screenshots/01-flashcards.png",
   "listing": "listing-en.txt",
   "release_notes": "release-notes-en.txt",
@@ -43,9 +58,13 @@
     "result": "passed",
     "date": "2026-12-08",
     "validator_version": "1.110",
-    "sdk_target": "SailfishOS-5.1.0.11-armv7hl"
+    "sdk_targets": [
+      "SailfishOS-5.1.0.11-armv7hl",
+      "SailfishOS-5.1.0.11-aarch64"
+    ]
   },
   "device_installation": {
+    "architecture": "armv7hl",
     "os_version": "5.2.0.22",
     "installed": false,
     "previous_candidate_verified": true,
@@ -56,6 +75,8 @@
     "launch": "process_running"
   },
   "remaining_before_submission": [
+    "Upload both the aarch64 and armv7hl RPMs to the same Harbour release.",
+    "AArch64 package passes static Harbour validation but has not been runtime-tested on AArch64 hardware.",
     "Optionally install the isolated final RPM for an exact-package device smoke test; the previous candidate has the same application sources and QML.",
     "Review the selected screenshot and confirm image requirements in the live portal; add more screenshots if desired.",
     "Enter the public source, GitHub Issues support and privacy policy URLs in the Harbour form.",

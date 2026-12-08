@@ -8,14 +8,16 @@ comma-separated Kun-yomi alternatives wrapping naturally. Meaning values are
 below the captured area; the matching installed QML uses the same formatting
 for On-yomi, Kun-yomi and Meaning.
 Capture: screenshots/01-flashcards.png.
-The release bundle contains this current screenshot, a validated isolated ARM
-build and a source archive generated from the release commit.
+The release bundle contains this current screenshot, validated isolated ARMv7
+and AArch64 builds, and a source archive of the matching application sources.
 
 Release
-harbour-kanjiflashcards 0.1.0-1, armv7hl.
-Built using SailfishOS-5.1.0.11-armv7hl SDK.
-Final build directory: build-release-armv7hl/ (separate from emulator artifacts).
-Harbour validator 1.110 passed all checks on 8 December 2026.
+harbour-kanjiflashcards 0.1.0-1, armv7hl and aarch64.
+Built using SailfishOS-5.1.0.11 SDK targets for each architecture.
+Final build directories: build-release-armv7hl/ and build-release-aarch64/.
+Both are separate from emulator artifacts and each other.
+Harbour validator 1.110 passed all checks for both RPMs on 8 December 2026.
+Upload both RPMs to the same Harbour release.
 The previously reported SQLite dependency error and unstripped-binary warning
 have been resolved without suppressing dependency generation or validation.
 The Qt SQLite driver is supplied by the Sailfish platform.
@@ -29,7 +31,9 @@ The app was restarted and its new process was confirmed running.
 The swipe animation was previously accepted by the owner on the emulator.
 This is not a claim that every feature has completed a full device QA pass.
 Host regression suites passed: 12 Qt test results and 15 Python tests.
-No AArch64 release has been built or validated for this submission.
+The AArch64 RPM is built and Harbour-validated, including architecture and
+stripping checks, but has not been runtime-tested on AArch64 hardware.
+The ARMv7 Xperia is not an AArch64 runtime test device.
 Only choose OS/device compatibility supported by actual testing.
 
 Suggested reviewer walkthrough
