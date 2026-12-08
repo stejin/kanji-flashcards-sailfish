@@ -25,6 +25,26 @@ The subset and derived database are also distributed under CC BY-SA 4.0.
 No endorsement by the dictionary authors is implied. The dictionary and
 application are provided without warranty.
 
+JMdict compound-word examples
+Copyright James William Breen and the Electronic Dictionary Research and
+Development Group (EDRDG), under CC BY-SA 4.0 (same license links above).
+https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html
+Source: https://www.edrdg.org/pub/Nihongo/JMdict_e.gz
+JMdict creation date and download date: 2026-12-08.
+SHA-256 of the uncompressed upstream XML:
+030a813303d7c4f9a65ac1aef8753af429b43ee3e9fb5c1529662d0fe61d2ae0
+
+Changes: select up to five distinct compounds per bundled kanji, prioritizing
+common two-kanji words; honor spelling/reading/sense restrictions; omit marked
+obsolete, irregular and search-only variants; normalize kana readings to hiragana
+(retaining long-vowel marks); retain up to three English glosses of the first
+applicable sense. Exclude other-language translations and example sentences.
+The compact subset contains 18,335 words associated with 5,375 kanji; some kanji
+have no suitable examples. The subset and derived SQLite data are CC BY-SA 4.0.
+This is a study selection, not an exhaustive dictionary or exact frequency list.
+Refresh with tools/refresh_compounds.py regularly and before releases.
+No endorsement by EDRDG is implied; the vocabulary is provided without warranty.
+
 The bundled files under licenses/ include the EDRDG statement, dictionary
 documentation and the full CC BY-SA 4.0 text. Use tools/refresh_dictionary.py
 before each release and regularly while maintaining the application to keep

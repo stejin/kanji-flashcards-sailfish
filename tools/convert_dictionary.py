@@ -10,6 +10,8 @@ import sqlite3
 import tempfile
 import xml.etree.ElementTree as ET
 
+from compound_dictionary import load_subset
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -54,10 +56,11 @@ def records(xml):
     return sorted(rows)
 
 
-def convert(source, destination):
-    """Validate first, then atomically replace the generated database."""
+def convert(source, destination, compounds_source=None):
+    """Validate first, then atomically replace the database; fixtures may omit compounds."""
     xml = read_xml(source)
     rows = records(xml)
+    compounds = load_subset(compounds_source, {row[1] for row in rows}) if compounds_source else None
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     fd, temporary = tempfile.mkstemp(prefix=".dictionary-", dir=destination.parent)
@@ -66,7 +69,8 @@ def convert(source, destination):
         with closing(sqlite3.connect(temporary)) as db, db:
             db.executescript("""
                 PRAGMA page_size = 4096;
-                PRAGMA user_version = 1;
+                PRAGMA user_version = 2;
+                PRAGMA foreign_keys = ON;
                 CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
                 CREATE TABLE kanji (
                     id INTEGER PRIMARY KEY,
@@ -78,11 +82,38 @@ def convert(source, destination):
                     strokes INTEGER CHECK (strokes > 0)
                 );
                 CREATE INDEX kanji_jlpt ON kanji(jlpt);
+                CREATE TABLE compound_words (
+                    id INTEGER PRIMARY KEY,
+                    source_id INTEGER NOT NULL,
+                    word TEXT NOT NULL UNIQUE,
+                    reading TEXT NOT NULL,
+                    meaning TEXT NOT NULL
+                );
+                CREATE TABLE kanji_compounds (
+                    kanji_id INTEGER NOT NULL REFERENCES kanji(id),
+                    compound_id INTEGER NOT NULL REFERENCES compound_words(id),
+                    rank INTEGER NOT NULL CHECK (rank BETWEEN 1 AND 5),
+                    PRIMARY KEY(kanji_id,compound_id),
+                    UNIQUE(kanji_id,rank)
+                );
             """)
             db.execute("INSERT INTO metadata VALUES (?, ?)",
                        ("source_sha256", hashlib.sha256(xml).hexdigest()))
             db.execute("INSERT INTO metadata VALUES (?, ?)", ("id_scheme", "unicode-scalar"))
             db.executemany("INSERT INTO kanji VALUES (?, ?, ?, ?, ?, ?, ?)", rows)
+            if compounds is not None:
+                db.executemany("INSERT INTO compound_words VALUES (?, ?, ?, ?, ?)",
+                               [(item["id"], item["source_id"], item["word"],
+                                 item["reading"], item["meaning"])
+                                for item in compounds["entries"]])
+                db.executemany("INSERT INTO kanji_compounds VALUES (?, ?, ?)",
+                               [(ord(literal), number, rank)
+                                for literal, ids in sorted(compounds["kanji"].items())
+                                for rank, number in enumerate(ids, 1)])
+                for key in ("url", "date", "sha256"):
+                    db.execute("INSERT INTO metadata VALUES (?, ?)",
+                               ("jmdict_" + key, compounds["source"][key]))
+                db.execute("INSERT INTO metadata VALUES (?, ?)", ("compound_limit", "5"))
         os.replace(temporary, destination)
     finally:
         if os.path.exists(temporary):
@@ -96,8 +127,11 @@ def main():
                         default=ROOT / "data/source/kanjidic2.xml.gz")
     parser.add_argument("destination", nargs="?", type=Path,
                         default=ROOT / "data/kanji.sqlite")
+    parser.add_argument("--compounds", type=Path,
+                        default=ROOT / "data/source/compounds.json.gz")
     args = parser.parse_args()
-    print("Converted", convert(args.source, args.destination), "characters to", args.destination)
+    print("Converted", convert(args.source, args.destination, args.compounds),
+          "characters to", args.destination)
 
 
 if __name__ == "__main__":

@@ -188,6 +188,144 @@ private slots:
         QVERIFY(model->listItems(id).isEmpty());
         QVERIFY(!model->startReview(id));
     }
+    void duplicateListMembershipIsIdempotent()
+    {
+        const QString sun = QString::fromUtf8("日");
+        const QString kanji = QString::fromUtf8("漢");
+        const int a = model->createList("A");
+        const int b = model->createList("B");
+        QVERIFY(a > 0 && b > 0);
+        QVERIFY(model->addToList(a, sun));
+        QVERIFY(model->addToList(a, kanji));
+        const QVariantList original = model->listItems(a);
+        QCOMPARE(original.size(), 2);
+        QVERIFY(model->startReview(a, false));
+        model->moveNext();
+        QCOMPARE(model->position(), 2);
+        QSignalSpy sessionChanged(model.get(), &AppModel::sessionChanged);
+        for (int i = 0; i < 5; ++i) {
+            QVERIFY(model->addToList(a, sun));
+            QVERIFY(model->addToList(a, kanji));
+        }
+        QCOMPARE(model->listItems(a), original);
+        QCOMPARE(model->count(), 2);
+        QCOMPARE(model->position(), 2);
+        QCOMPARE(literal(), kanji);
+        QCOMPARE(sessionChanged.count(), 0);
+
+        // Membership is unique within a list, not across different lists.
+        QVERIFY(model->addToList(b, sun));
+        QVERIFY(model->addToList(b, sun));
+        QCOMPARE(model->listItems(b).size(), 1);
+        QCOMPARE(model->listItems(a), original);
+        model->moveNext();
+        QVERIFY(model->completed());
+        QVERIFY(model->addToList(a, kanji));
+        QVERIFY(model->completed());
+
+        model.reset();
+        reopen();
+        QCOMPARE(model->listItems(a), original);
+        QCOMPARE(model->listItems(b).size(), 1);
+        QVERIFY(model->addToList(a, sun));
+        QCOMPARE(model->listItems(a), original);
+        QVERIFY(model->startReview(a, true));
+        QCOMPARE(model->count(), 2);
+        QCOMPARE(model->position(), 2);
+        QVERIFY(model->completed());
+    }
+    void compoundExamples()
+    {
+        AppModel uninitialized;
+        QVERIFY(uninitialized.compoundWords(QString::fromUtf8("学")).isEmpty());
+        QVERIFY(model->compoundWords(QString()).isEmpty());
+        QVERIFY(model->compoundWords(QString::fromUtf8("学校")).isEmpty());
+        QVERIFY(model->compoundWords(QStringLiteral("' OR 1=1")).isEmpty());
+        QVERIFY(model->compoundWords(QString::fromUtf8("💻")).isEmpty());
+        const auto examples = model->compoundWords(QString::fromUtf8("学"));
+        QCOMPARE(examples.size(), 5);
+        QSet<QString> words;
+        bool hasSchool = false;
+        for (const QVariant &value : examples) {
+            const auto item = value.toMap();
+            const QString word = item.value("word").toString();
+            QVERIFY(word.contains(QString::fromUtf8("学")));
+            QVERIFY(!item.value("reading").toString().isEmpty());
+            QVERIFY(!item.value("meaning").toString().isEmpty());
+            words.insert(word);
+            if (word == QString::fromUtf8("学校")) {
+                hasSchool = true;
+                QCOMPARE(item.value("reading").toString(), QString::fromUtf8("がっこう"));
+                QCOMPARE(item.value("meaning").toString(), QStringLiteral("school"));
+            }
+        }
+        QVERIFY(hasSchool);
+        QCOMPARE(words.size(), examples.size());
+        const int id = model->createList("Compounds do not change progress");
+        QVERIFY(model->addToList(id, QString::fromUtf8("学")));
+        QVERIFY(model->addToList(id, QString::fromUtf8("漢")));
+        QVERIFY(model->startReview(id, false));
+        QSignalSpy sessionChanged(model.get(), &AppModel::sessionChanged);
+        QSignalSpy listsChanged(model.get(), &AppModel::listsChanged);
+        QCOMPARE(model->compoundWords(literal()), examples);
+        QCOMPARE(sessionChanged.count(), 0);
+        QCOMPARE(listsChanged.count(), 0);
+        model->moveNext();
+        const auto nextExamples = model->compoundWords(literal());
+        QVERIFY(!nextExamples.isEmpty());
+        for (const QVariant &value : nextExamples)
+            QVERIFY(value.toMap().value("word").toString().contains(literal()));
+        QCOMPARE(model->position(), 2);
+        QCOMPARE(model->count(), 2);
+        model.reset();
+        reopen();
+        QVERIFY(model->startReview(id, true));
+        QCOMPARE(model->position(), 2);
+        QCOMPARE(model->compoundWords(literal()), nextExamples);
+
+        const QString connection = QStringLiteral("compound-coverage-test");
+        QString missing, supplementary;
+        {
+            auto db = QSqlDatabase::addDatabase("QSQLITE", connection);
+            db.setConnectOptions("QSQLITE_OPEN_READONLY");
+            db.setDatabaseName(QString::fromUtf8(DICTIONARY_PATH));
+            QVERIFY(db.open());
+            QSqlQuery query(db);
+            QVERIFY(query.exec("SELECT literal FROM kanji WHERE id NOT IN "
+                               "(SELECT kanji_id FROM kanji_compounds) LIMIT 1"));
+            QVERIFY(query.next());
+            missing = query.value(0).toString();
+            QVERIFY(query.exec("SELECT k.literal FROM kanji k JOIN kanji_compounds c "
+                               "ON k.id=c.kanji_id WHERE k.id>65535 LIMIT 1"));
+            QVERIFY(query.next());
+            supplementary = query.value(0).toString();
+        }
+        QSqlDatabase::removeDatabase(connection);
+        QVERIFY(model->compoundWords(missing).isEmpty());
+        const auto rare = model->compoundWords(supplementary);
+        QVERIFY(!rare.isEmpty() && rare.size() <= 5);
+        for (const QVariant &value : rare)
+            QVERIFY(value.toMap().value("word").toString().contains(supplementary));
+    }
+    void oldDictionaryRejectedWithoutChangingStudyData()
+    {
+        const QString oldPath = QDir(directory->path()).filePath("old.sqlite");
+        QVERIFY(QFile::copy(QString::fromUtf8(DICTIONARY_PATH), oldPath));
+        const QString connection = QStringLiteral("old-dictionary-test");
+        {
+            auto db = QSqlDatabase::addDatabase("QSQLITE", connection);
+            db.setDatabaseName(oldPath);
+            QVERIFY(db.open());
+            QSqlQuery query(db);
+            QVERIFY(query.exec("PRAGMA user_version=1"));
+        }
+        QSqlDatabase::removeDatabase(connection);
+        AppModel old;
+        QVERIFY(!old.initialize(oldPath, directory->path()));
+        QVERIFY(!old.ready());
+        QVERIFY(old.error().contains("dictionary version"));
+        QVERIFY(model->ready());
+    }
     void singleAndSearchSession()
     {
         QVERIFY(!model->startSingle("missing"));

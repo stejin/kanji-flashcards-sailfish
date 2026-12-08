@@ -5,6 +5,8 @@ This is a separate repository and does not depend on the old checkout.
 
 ## Features
 - 13,108 kanji with Japanese on/kun readings, English meanings and stroke counts.
+- Up to five offline compound examples per kanji where available, displayed as
+  written word • hiragana reading • English meaning. Rare kanji may have none.
 - Reveal/hide answers; sequential or shuffled flashcards with saved progress.
 - Swipe left on the kanji for the next card, or right for the previous card.
   Tap the kanji to reveal/hide its answer; swipe left on the last card to finish.
@@ -36,7 +38,7 @@ For command-line development, use the SDK's `bin/sfdk`. From this directory:
 The `.pro` file rebuilds `data/kanji.sqlite` from the bundled compressed source;
 no network or Windows database is needed to build. RPM packaging is defined in
 `rpm/harbour-kanjiflashcards.spec`. Source archives must have a top-level
-`harbour-kanjiflashcards-0.1.0/` directory when built directly with rpmbuild.
+`harbour-kanjiflashcards-0.1.1/` directory when built directly with rpmbuild.
 
 ## Device deployment
 Enable Sailfish Developer Mode and SSH. When connecting USB, choose the phone's
@@ -68,7 +70,7 @@ mkdir -p build-release-armv7hl
 cd build-release-armv7hl
 /path/to/SailfishOS/bin/sfdk -c target=SailfishOS-5.1.0.11-armv7hl build ..
 /path/to/SailfishOS/bin/sfdk -c target=SailfishOS-5.1.0.11-armv7hl check -s harbour \
-  RPMS/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm
+  RPMS/harbour-kanjiflashcards-0.1.1-1.armv7hl.rpm
 ```
 
 Select an installed target appropriate for the release instead of assuming that
@@ -78,7 +80,8 @@ is supplied by the Sailfish platform.
 
 `store/` contains draft listing, privacy, release and reviewer text plus the
 latest reviewed screenshot. `build-store-submission/` is a local, ignored release
-bundle with RPM, corresponding source archive, icons, metadata, validator output
+bundle; versioned folders such as `build-store-submission-0.1.1/` keep older
+uploads separate. Each contains RPMs, corresponding source archive, icons, metadata, validator output
 and SHA-256 checksums. Regenerate that bundle when the source or release changes.
 Publishing the matching source and completing the Harbour account/metadata
 review remain separate steps; a local validator pass is not store approval.
@@ -108,6 +111,28 @@ python3 -W error::ResourceWarning -m unittest discover -s tests -p 'test_*.py' -
 The qmake test target selects C++17 for Qt 6 and C++11 for Qt 5; the Sailfish app uses C++11.
 GitHub Actions runs the converter and backend tests with Qt 5 on Linux.
 No Sailfish SDK build is implied by this workflow.
+
+### AArch64 backend runtime smoke test
+`tests/runtime_smoke.pro` builds a display-independent Qt Core/Sql check without
+QtTest. Run it under the SDK's AArch64 user-mode emulation, using the database
+extracted from the exact release RPM:
+
+```sh
+mkdir -p build-aarch64-runtime/payload
+tar -xf build-release-aarch64/RPMS/harbour-kanjiflashcards-0.1.1-1.aarch64.rpm \
+  -C build-aarch64-runtime/payload
+cd build-release-aarch64
+/path/to/SailfishOS/bin/sfdk -c target=SailfishOS-5.1.0.11-aarch64 build-shell sh -c \
+  'cd ../build-aarch64-runtime && qmake ../tests/runtime_smoke.pro && make -j4'
+/path/to/SailfishOS/bin/sfdk -c target=SailfishOS-5.1.0.11-aarch64 build-shell \
+  ../build-aarch64-runtime/runtime_smoke \
+  ../build-aarch64-runtime/payload/usr/share/harbour-kanjiflashcards/data/kanji.sqlite
+```
+
+This executes AArch64 backend code with Qt 5.6.3, not the full packaged GUI.
+It checks compounds, search, duplicate membership, navigation, saved progress and
+dictionary preservation. A native AArch64 Sailfish UI/device test remains separate;
+neither this check nor a 32-bit ARM phone run substitutes for that test.
 
 ## Native-device build fallback
 The app has also been compiled and packaged directly on an Xperia XA2 running
@@ -155,7 +180,7 @@ then package the already-compiled payload without installing private headers:
 
 ```sh
 python3 tools/package_native.py build-payload build-rpmbuild --target armv7hl
-rpm -ivh --test build-rpmbuild/RPMS/armv7hl/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm
+rpm -ivh --test build-rpmbuild/RPMS/armv7hl/harbour-kanjiflashcards-0.1.1-1.armv7hl.rpm
 ```
 
 `package_native.py` inherits the app metadata and explicit runtime requirements
@@ -165,8 +190,10 @@ result. Actual installation requires explicit authorization and privilege.
 
 ## Data, identity and persistence
 `data/source/kanjidic2.xml.gz` is a reduced English/Japanese KANJIDIC2 snapshot.
-`tools/convert_dictionary.py` validates it and atomically creates a read-only
-packaged dictionary. Records use stable Unicode-scalar IDs: `漢` is decimal
+`data/source/compounds.json.gz` is a compact, provenance-recorded JMdict subset.
+`tools/convert_dictionary.py` validates both and atomically creates a read-only
+schema-2 packaged dictionary with indexed compound associations. It requires no
+network access. Character records use stable Unicode-scalar IDs: `漢` is decimal
 `28450`, or `U+6F22`. These **do not match** old Windows Phone numeric IDs, which
 came from a separately maintained database.
 
@@ -187,6 +214,7 @@ Maintainers should refresh regularly and before each release, as required by
 
 ```sh
 python3 tools/refresh_dictionary.py
+python3 tools/refresh_compounds.py
 python3 -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
@@ -196,11 +224,23 @@ updates the compressed source plus generated database. Review upstream changes,
 update the snapshot date/version in `NOTICE`, rerun tests, and include the update
 in the next app release. Users receive dictionary updates through new RPMs.
 
+`refresh_compounds.py` downloads the official English JMdict XML over HTTPS and
+keeps a bounded selection for the bundled kanji. It honors reading and sense
+restrictions, prefers common two-kanji spellings, normalizes kana to hiragana
+without guessing pronunciations, and keeps the first applicable English sense.
+The selection is deterministic, deduplicated by written word and limited to five
+words per kanji. It is not a precise frequency ranking. The current subset covers
+5,375 of the 13,108 kanji; see `NOTICE` for its date, provenance and transformations.
+The full upstream JMdict download is not packaged. Use `--source path/to/JMdict_e.gz`
+to regenerate from a local snapshot. Missing/invalid data fails before replacing
+the existing subset or database. Updating KANJIDIC validates existing vocabulary
+links; a changed character inventory may require regenerating the subsets together.
+
 ## Licenses and credits
 Application code and new icons: GNU GPL v3; see `COPYING`.
 Original app: Steffen Lehmann, 2012.
 
-KANJIDIC2 is copyright James William Breen and the Electronic Dictionary
+KANJIDIC2 and JMdict are copyright James William Breen and the Electronic Dictionary
 Research and Development Group and is used under **CC BY-SA 4.0**. This applies
 separately to the dictionary subset and derived SQLite database. See `NOTICE`,
 `licenses/`, and the in-app About page. Other-language translations and

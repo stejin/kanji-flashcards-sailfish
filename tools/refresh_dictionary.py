@@ -46,9 +46,10 @@ def main():
     with tempfile.TemporaryDirectory(dir=path.parent) as tmp:
         candidate = Path(tmp) / "kanjidic2.xml.gz"
         candidate.write_bytes(gzip.compress(clean, mtime=0))
-        count = convert(candidate, Path(tmp) / "kanji.sqlite")
+        count = convert(candidate, Path(tmp) / "kanji.sqlite",
+                        ROOT / "data/source/compounds.json.gz")
         candidate.replace(path)
-    convert(path, ROOT / "data/kanji.sqlite")
+    convert(path, ROOT / "data/kanji.sqlite", ROOT / "data/source/compounds.json.gz")
     print("Refreshed", count, "characters from", URL)
 
 

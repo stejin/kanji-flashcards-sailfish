@@ -20,4 +20,5 @@ INSTALLS += dictionary notices
 DISTFILES += $$files(qml/*.qml) $$files(qml/pages/*.qml) \
     $$files(qml/components/*.qml) $$files(qml/cover/*.qml) \
     harbour-kanjiflashcards.desktop rpm/harbour-kanjiflashcards.spec \
-    data/source/kanjidic2.xml.gz tools/convert_dictionary.py
+    data/source/kanjidic2.xml.gz data/source/compounds.json.gz \
+    tools/convert_dictionary.py tools/compound_dictionary.py tools/refresh_compounds.py

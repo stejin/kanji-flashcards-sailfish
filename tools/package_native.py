@@ -35,7 +35,7 @@ def main():
 
 %description
 Native offline Sailfish OS kanji flashcards with readings, English meanings,
-lookup, review lists and saved progress. Includes KANJIDIC2 data by EDRDG.
+lookup, review lists and saved progress. Includes KANJIDIC2 and JMdict data by EDRDG.
 This package wraps an application already compiled against the target device.
 
 %prep

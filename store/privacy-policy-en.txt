@@ -1,5 +1,5 @@
 Kanji Flashcards - Privacy Policy
-Version 0.1.0
+Version 0.1.1
 Updated: 8 December 2026
 
 Kanji Flashcards is an offline study application. It does not require an account
@@ -8,7 +8,8 @@ and does not send your study data to the developer or a remote service.
 Data stored on your device
 The app stores your settings, study-session order, progress, and review lists
 locally in its Sailfish OS application-data directory. Searches are processed
-locally against the bundled dictionary.
+locally against the bundled dictionary. Compound examples are also bundled and
+looked up locally; no vocabulary requests are sent to a server.
 
 Network access and tracking
 The app requests no Sailjail permissions, including no Internet permission.

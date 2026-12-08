@@ -45,7 +45,8 @@ class PackageTests(unittest.TestCase):
 
     def test_license_and_source_notice(self):
         for name in ("COPYING", "NOTICE", "licenses/EDRDG-licence.html",
-                     "licenses/CC-BY-SA-4.0.txt", "licenses/KANJIDIC2.html"):
+                     "licenses/CC-BY-SA-4.0.txt", "licenses/KANJIDIC2.html",
+                     "licenses/JMdict.html"):
             self.assertGreater((ROOT / name).stat().st_size, 100)
         root = ET.fromstring(gzip.decompress((ROOT / "data/source/kanjidic2.xml.gz").read_bytes()))
         notice = (ROOT / "NOTICE").read_text()

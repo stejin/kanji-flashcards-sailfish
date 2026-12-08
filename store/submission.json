@@ -1,29 +1,43 @@
 {
   "status": "prepared_not_submitted",
   "working_tree_changes_pending": false,
+  "build_matches_working_tree": true,
   "title": "Kanji Flashcards",
   "package_name": "harbour-kanjiflashcards",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "release": "1",
   "architectures": ["armv7hl", "aarch64"],
   "language": "en",
   "suggested_category": "Education",
   "category_requires_portal_confirmation": true,
+  "cover_image": {
+    "path": "cover-1080x540.png",
+    "width": 1080,
+    "height": 540
+  },
   "packages": [
     {
       "architecture": "armv7hl",
-      "rpm": "../build-release-armv7hl/RPMS/harbour-kanjiflashcards-0.1.0-1.armv7hl.rpm",
-      "rpm_sha256": "4fa04d13ac60ba10ffe1e19f89b48c453acc0bfbfec09066d2b5107ce2f4b624",
+      "rpm": "../build-release-armv7hl/RPMS/harbour-kanjiflashcards-0.1.1-1.armv7hl.rpm",
+      "rpm_sha256": "95139ecf9ce83ca4be54900bd6ff4e6a45df1fd46f4b1f36f254ee043adc4af0",
       "harbour_validation": "passed",
-      "validation_log": "../build-store-submission/harbour-validation.txt"
+      "validation_log": "../build-store-submission-0.1.1/harbour-validation-armv7hl.txt"
     },
     {
       "architecture": "aarch64",
-      "rpm": "../build-release-aarch64/RPMS/harbour-kanjiflashcards-0.1.0-1.aarch64.rpm",
-      "rpm_sha256": "48e73e11939d6dbc63749f0d3418ca00a39f5acf64a056a408e092f2f9eeda4e",
+      "rpm": "../build-release-aarch64/RPMS/harbour-kanjiflashcards-0.1.1-1.aarch64.rpm",
+      "rpm_sha256": "ece241a3c690978d8c2255b3df5132e65bc2a05184292320ae8eb4c0fc3580a1",
       "harbour_validation": "passed",
-      "validation_log": "../build-store-submission/harbour-validation-aarch64.txt",
-      "runtime_tested": false
+      "validation_log": "../build-store-submission-0.1.1/harbour-validation-aarch64.txt",
+      "runtime_tested": false,
+      "full_ui_runtime_test": "outstanding_no_aarch64_device",
+      "backend_runtime_test": {
+        "result": "passed",
+        "method": "AArch64 SDK QEMU user-mode emulation",
+        "qt_version": "5.6.3",
+        "scope": "AppModel compiled from release sources, using database extracted from the exact final RPM; not the full application UI.",
+        "log": "../build-store-submission-0.1.1/aarch64-runtime.txt"
+      }
     }
   ],
   "ui_verification_screenshot": "screenshots/01-flashcards.png",
@@ -34,9 +48,11 @@
   "application_license": "GPL-3.0-only",
   "dictionary_license": "CC-BY-SA-4.0",
   "intended_source_repository": "https://github.com/stejin/kanji-flashcards-sailfish",
+  "public_repository_available": true,
   "public_source_available": true,
+  "corresponding_source_published": true,
   "support_url": "https://github.com/stejin/kanji-flashcards-sailfish/issues",
-  "source_archive": "../build-store-submission/harbour-kanjiflashcards-0.1.0-source.tar.gz",
+  "source_archive": "../build-store-submission-0.1.1/harbour-kanjiflashcards-0.1.1-source.tar.gz",
   "store_icons": [
     "../icons/86x86/harbour-kanjiflashcards.png",
     "../icons/108x108/harbour-kanjiflashcards.png",
@@ -46,10 +62,11 @@
   "screenshots": [
     {
       "path": "screenshots/01-flashcards.png",
-      "caption": "Kanji flashcard with Japanese readings revealed",
+      "caption": "Kanji details with offline compound words, hiragana readings and English meanings",
       "width": 1080,
       "height": 1920,
       "source": "Sailfish OS 5.2.0.22 phone capture",
+      "captured_from": "Compound-feature 0.1.0 development candidate; same details UI as 0.1.1",
       "resized": false,
       "reviewed_for_personal_information": true
     }
@@ -68,16 +85,16 @@
     "os_version": "5.2.0.22",
     "installed": false,
     "previous_candidate_verified": true,
-    "tested_rpm_sha256": "554973a54053d2950b77fd7cb75618fdb70dac8a5bcd2d448be54184acf76c80",
-    "scope": "Previous candidate with identical application sources and QML; isolated final RPM not redeployed.",
+    "tested_rpm_sha256": "799208a350abfe21dc3bdf49056bc02c9891c6285f5f0540a80d971fd2c19a98",
+    "scope": "Compound-feature 0.1.0 development candidate installed and launched; 0.1.1 adds updated version/About text and has not been redeployed.",
     "package_integrity": "passed",
     "binary": "ARM EABI5, stripped",
     "launch": "process_running"
   },
   "remaining_before_submission": [
     "Upload both the aarch64 and armv7hl RPMs to the same Harbour release.",
-    "AArch64 package passes static Harbour validation but has not been runtime-tested on AArch64 hardware.",
-    "Optionally install the isolated final RPM for an exact-package device smoke test; the previous candidate has the same application sources and QML.",
+    "AArch64 passes Harbour and a QEMU backend smoke test; full Sailfish UI testing on AArch64 hardware remains outstanding as agreed with the owner.",
+    "Optionally install the final 0.1.1 ARMv7 RPM for an exact-package smoke test; the feature candidate is already on the phone.",
     "Review the selected screenshot and confirm image requirements in the live portal; add more screenshots if desired.",
     "Enter the public source, GitHub Issues support and privacy policy URLs in the Harbour form.",
     "Review listing, category, pricing and device/OS selections in Harbour.",

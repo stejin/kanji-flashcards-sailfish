@@ -1,80 +1,69 @@
-Draft Harbour submission notes - not a store approval
+Harbour submission notes - version 0.1.1-1 - not yet submitted
 
-UI update verified on 8 December 2026
-The new ARM RPM was rebuilt, passed Harbour validation and was installed.
-The installed QML checksum matches the working version; RPM integrity passed.
-A phone capture shows Tap for details, no Reveal/Hide answer button and
-comma-separated Kun-yomi alternatives wrapping naturally. Meaning values are
-below the captured area; the matching installed QML uses the same formatting
-for On-yomi, Kun-yomi and Meaning.
-Capture: screenshots/01-flashcards.png.
-The release bundle contains this current screenshot, validated isolated ARMv7
-and AArch64 builds, and a source archive of the matching application sources.
+Packages
+Upload both harbour-kanjiflashcards-0.1.1-1.armv7hl.rpm and
+harbour-kanjiflashcards-0.1.1-1.aarch64.rpm to the same application release.
+Both were built in isolated architecture-specific SailfishOS-5.1.0.11 SDK
+build directories and passed all Harbour validator 1.110 checks on 8 December 2026.
+The executables are stripped; dependency generation remains enabled.
+No runtime Internet permission or downloaded dictionary service is needed.
 
-Release
-harbour-kanjiflashcards 0.1.0-1, armv7hl and aarch64.
-Built using SailfishOS-5.1.0.11 SDK targets for each architecture.
-Final build directories: build-release-armv7hl/ and build-release-aarch64/.
-Both are separate from emulator artifacts and each other.
-Harbour validator 1.110 passed all checks for both RPMs on 8 December 2026.
-Upload both RPMs to the same Harbour release.
-The previously reported SQLite dependency error and unstripped-binary warning
-have been resolved without suppressing dependency generation or validation.
-The Qt SQLite driver is supplied by the Sailfish platform.
+Changes
+Offline compound examples: written word • hiragana reading • English meaning.
+Up to five distinct words per kanji, selected using JMdict priorities and valid
+spelling/reading/sense restrictions. This is not a precise frequency ranking.
+Review lists use a kanji grid; duplicate adds preserve membership and progress.
+The gesture hint is Swipe to move through list • Tap for details.
 
-Device verification
-The previous validated candidate was installed on Sailfish OS 5.2.0.22.
-Its application sources and QML are identical to the isolated final build.
-The final RPM has not been redeployed; an exact-package smoke test is optional.
-RPM integrity verification passed; the executable is ARM EABI5 and stripped.
-The app was restarted and its new process was confirmed running.
-The swipe animation was previously accepted by the owner on the emulator.
-This is not a claim that every feature has completed a full device QA pass.
-Host regression suites passed: 12 Qt test results and 15 Python tests.
-The AArch64 RPM is built and Harbour-validated, including architecture and
-stripping checks, but has not been runtime-tested on AArch64 hardware.
-The ARMv7 Xperia is not an AArch64 runtime test device.
-Only choose OS/device compatibility supported by actual testing.
+Verification
+Host suites: 15 Qt test results and 27 Python tests passed. Changed QML passed
+syntax checks. Full test and per-architecture Harbour output is included.
+The compound-feature ARMv7 development candidate was installed and launched on
+Sailfish OS 5.2.0.22. Its package integrity, installed QML and database checksums
+were verified. The supplied native 1080x1920 screenshot shows the compound list
+and wrapping, with no notifications or personal information visible.
+The screenshot is from that candidate: its details UI matches 0.1.1, but its
+About/version text predates 0.1.1. Exact final 0.1.1 RPMs have not been deployed.
+AArch64 also passed a Qt 5.6.3 backend smoke test under SDK QEMU. It exercised
+AppModel compiled from the release sources against the database extracted from
+the exact final AArch64 RPM: compound lookup, search, unique list membership,
+navigation, persisted resume, deletion and read-only dictionary preservation.
+See aarch64-runtime.txt and tests/runtime_smoke.cpp for evidence and scope.
+This does not execute the full GUI. No AArch64 Sailfish UI device is available;
+full UI/graphics/gesture/hardware testing remains outstanding with owner approval.
+This is not a claim that all features have completed device QA.
 
-Suggested reviewer walkthrough
-1. Launch: confirm daily kanji and dictionary count are visible.
-2. Continue flashcards: tap a kanji to show details, then tap again to hide them.
-3. Swipe left/right: check exit/entry directions and 500 ms transitions.
-4. Check first/last-card boundaries, swipe-to-finish and rapid repeated swipes.
-5. Restart and confirm progress persists, including shuffled sessions.
-6. Create a temporary review list, add/remove a kanji, rename and delete it.
-7. Search for a kanji, a Japanese reading and an English meaning.
-8. Check legacy JLPT filters, scrolling, orientation, cover and license pages.
-9. Repeat core dictionary/study actions without network connectivity.
-10. Confirm installation and update under normal Sailjail launching.
+Suggested QA
+Tap a kanji to reveal/hide details, scroll to Compound words, and navigate to a
+different kanji. Check bullet-separated word/reading/meaning rows, wrapping,
+correct refresh, and the no-examples message for uncovered rare characters.
+Check grid tap/hold removal, duplicate membership, saved lists/session resume,
+swipes including boundaries, orientation, offline startup, cover and About.
+The packaged read-only dictionary is schema 2; the separate writable study
+schema and saved progress are unchanged.
 
-Data and licenses
-KANJIDIC2 subset downloaded 7 December 2026, version 2026-341, 13,108 characters.
-NOTICE, COPYING and dictionary license texts are included in the RPM and source.
-Refresh/recheck the snapshot before publication if the release is delayed.
-Application license: GPL-3.0-only. Dictionary subset: CC-BY-SA-4.0.
+Dictionary attribution
+KANJIDIC2: 7 December 2026, version 2026-341, 13,108 characters.
+JMdict: 8 December 2026, 18,335 words associated with 5,375 kanji.
+Copyright James William Breen and EDRDG, CC BY-SA 4.0. See NOTICE, COPYING,
+licenses/EDRDG-licence.html, licenses/CC-BY-SA-4.0.txt and licenses/JMdict.html.
+Refresh procedures, source URLs, checksums and transformations are documented.
+No EDRDG endorsement is implied.
 
-Source and account status
-The owner approved making the repository public and using GitHub Issues for support.
-The release source was pushed to main, and anonymous access was verified:
-https://github.com/stejin/kanji-flashcards-sailfish
-https://github.com/stejin/kanji-flashcards-sailfish/issues
+Source and publication
+The source archive is generated from the published release source commit,
+including build tools, tests, dictionary source snapshots and license notices.
+The public repository is https://github.com/stejin/kanji-flashcards-sailfish,
+and contains the corresponding 0.1.1 feature changes and updated privacy text.
+Support: https://github.com/stejin/kanji-flashcards-sailfish/issues
+Privacy URL:
 https://github.com/stejin/kanji-flashcards-sailfish/blob/main/store/privacy-policy-en.txt
-A source archive is also staged locally with the build scripts and bundled data.
-Harbour account authentication, any outstanding developer-terms acceptance and
-the authenticated submission form still need to be completed. The app has not
-been submitted to Harbour.
+The source changes were committed and pushed. No store upload, developer-terms
+acceptance or public binary release was performed while preparing these files.
 
-Submission assets
-English listing, release notes and privacy text are in store/.
-Existing icons are available in 86, 108, 128 and 172 pixel PNG variants.
-screenshots/01-flashcards.png is an unmodified 1080x1920 phone capture.
-It shows a flashcard with the answer revealed and was visually reviewed;
-no notifications or personal review-list names are visible.
-Confirm the required icon and screenshot dimensions in the authenticated portal.
-A September 2026 community report describes a 1080x1920 screenshot minimum;
-the older 2013 announcement's 540x960 dimensions should not be assumed current.
-https://forum.sailfishos.org/t/screenshot-minimal-sizes-are-bigger-than-native-jp-2026/34247
-If resizing is required, preserve aspect ratio and keep unmodified originals.
-Do not upload screenshots containing notifications or personal review-list names.
-Final store account, contact, pricing and compatibility choices require the owner.
+Assets
+cover-1080x540.png is the original app-branded cover at the requested size.
+screenshots/01-flashcards.png is the reviewed, unmodified 1080x1920 capture.
+Icons are included at 86, 108, 128 and 172 pixels; use the portal-requested size.
+Confirm live portal image requirements, category, compatibility, pricing and
+contact details. The owner must sign in and accept any outstanding terms.

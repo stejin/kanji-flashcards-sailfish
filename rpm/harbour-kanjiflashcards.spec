@@ -1,5 +1,5 @@
 Name: harbour-kanjiflashcards
-Version: 0.1.0
+Version: 0.1.1
 Release: 1
 Summary: Offline kanji flashcards and review lists
 License: GPL-3.0-only AND CC-BY-SA-4.0
@@ -19,7 +19,8 @@ Requires: sailfishsilica-qt5 >= 0.10.9
 %description
 Native Sailfish OS kanji flashcards with Japanese readings, English meanings,
 legacy JLPT filtering, offline lookup, saved review lists and study bookmarks.
-Includes KANJIDIC2 data by James William Breen and EDRDG under CC BY-SA 4.0.
+Includes KANJIDIC2 and JMdict data by James William Breen and EDRDG
+under CC BY-SA 4.0, including offline compound-word examples.
 
 %prep
 %setup -q

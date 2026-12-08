@@ -14,6 +14,8 @@ Features
 - Swipe left for the next card and right for the previous card, with smooth
   half-second slide transitions.
 - Tap a kanji to reveal or hide its readings and meaning.
+- See up to five compound examples, with the written word, hiragana reading and
+  English meaning. Examples are available for many kanji, but not all.
 - Sequential or shuffled study sessions with saved progress.
 - Create, rename and delete review lists, and resume your reviews.
 - Look up kanji, Japanese readings and English meanings.
@@ -28,10 +30,11 @@ This is a native adaptation of Kanji Flashcards for Windows Phone by
 Steffen Lehmann (2012), maintained as a separate project.
 
 Application code: GNU GPL version 3.
-Dictionary data: KANJIDIC2, copyright James William Breen and the Electronic
+Dictionary data: KANJIDIC2 and JMdict, copyright James William Breen and the Electronic
 Dictionary Research and Development Group (EDRDG), licensed under
 Creative Commons Attribution-ShareAlike 4.0 International.
 The bundled dictionary is an English/Japanese subset converted to SQLite.
 EDRDG does not endorse this application.
 https://www.edrdg.org/wiki/KANJIDIC_Project.html
+https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html
 https://www.edrdg.org/edrdg/licence.html

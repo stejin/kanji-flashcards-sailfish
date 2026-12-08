@@ -22,10 +22,12 @@ Page {
         onListsChanged: page.refresh()
     }
     RemorsePopup { id: remorse }
-    SilicaListView {
+    SilicaGridView {
         id: list
         anchors.fill: parent
         model: page.items
+        cellWidth: width / Math.max(1, Math.floor(width / Theme.itemSizeExtraLarge))
+        cellHeight: cellWidth
         PullDownMenu {
             MenuItem {
                 text: qsTr("Delete list")
@@ -69,39 +71,23 @@ Page {
                 font.pixelSize: Theme.fontSizeSmall
             }
         }
-        delegate: ListItem {
+        delegate: BackgroundItem {
             id: item
             property string literal: modelData.literal
-            width: list.width
-            contentHeight: Theme.itemSizeLarge
-            menu: ContextMenu {
-                MenuItem {
-                    text: qsTr("Remove from list")
-                    onClicked: {
-                        var kanji = item.literal
-                        item.remorseAction(qsTr("Removing"), function() {
-                            appModel.removeFromList(page.listId, kanji)
-                        })
-                    }
-                }
-            }
+            width: list.cellWidth
+            height: list.cellHeight
             Label {
-                id: glyph
-                x: Theme.horizontalPageMargin
-                anchors.verticalCenter: parent.verticalCenter
+                anchors.centerIn: parent
                 text: item.literal
                 font.pixelSize: Theme.fontSizeHuge
+                color: item.highlighted ? Theme.highlightColor : Theme.primaryColor
                 textFormat: Text.PlainText
             }
-            Label {
-                anchors.left: glyph.right
-                anchors.leftMargin: Theme.paddingLarge
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.horizontalPageMargin
-                anchors.verticalCenter: parent.verticalCenter
-                text: modelData.meaning
-                textFormat: Text.PlainText
-                truncationMode: TruncationMode.Fade
+            onPressAndHold: {
+                var kanji = item.literal
+                remorse.execute(qsTr("Removing %1").arg(kanji), function() {
+                    appModel.removeFromList(page.listId, kanji)
+                })
             }
             onClicked: {
                 if (appModel.startSingle(item.literal))

@@ -1,5 +1,6 @@
 import hashlib
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tarfile
@@ -56,8 +57,10 @@ class NativeToolTests(unittest.TestCase):
                 [line for line in spec.splitlines() if line.startswith("Requires:")],
                 [line for line in source_spec.splitlines() if line.startswith("Requires:")])
             self.assertNotIn("__os_install_post", spec)
-            with tarfile.open(destination / "SOURCES/harbour-kanjiflashcards-0.1.0-payload.tar.gz") as archive:
-                self.assertIn("harbour-kanjiflashcards-0.1.0/usr/bin/harbour-kanjiflashcards",
+            version = re.search(r"^Version:\s*(.+)$", source_spec, re.MULTILINE).group(1)
+            package_root = "harbour-kanjiflashcards-" + version
+            with tarfile.open(destination / "SOURCES" / (package_root + "-payload.tar.gz")) as archive:
+                self.assertIn(package_root + "/usr/bin/harbour-kanjiflashcards",
                               archive.getnames())
 
     def test_payload_must_have_binary(self):

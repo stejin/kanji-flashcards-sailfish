@@ -1,0 +1,25 @@
+Kanji Flashcards 0.1.1 - Harbour upload instructions
+
+Corresponding 0.1.1 source and the updated privacy policy are published in the
+public repository. The bundle also includes the matching source archive.
+
+1. Sign in at https://harbour.jolla.com/ and open the Kanji Flashcards draft
+   or create its next release, version 0.1.1.
+2. Upload both binaries to that same application release:
+   harbour-kanjiflashcards-0.1.1-1.armv7hl.rpm
+   harbour-kanjiflashcards-0.1.1-1.aarch64.rpm
+   Wait for processing and resolve any server-side validation errors.
+3. Use listing-en.txt for the short/full descriptions and release-notes-en.txt
+   for the changelog. Choose Education if the portal offers that category.
+4. Upload cover-1080x540.png as the cover and screenshots/01-flashcards.png
+   as a screenshot. Choose the requested icon size from icon-*.png.
+5. Set the source, support and privacy links from submission.json.
+   The privacy policy content is in privacy-policy-en.txt.
+6. Review compatibility and account details, personally accept any outstanding
+   terms, then submit for QA. A local validator pass is not store approval.
+
+Both final RPMs passed Harbour validation. An AArch64 Qt 5.6.3 backend smoke test
+passed under SDK QEMU; full AArch64 Sailfish UI/hardware testing is outstanding.
+The compound-feature ARMv7 candidate was tested on Sailfish OS 5.2.0.22.
+The source archive, validator/test logs and checksum files are release records;
+upload them only where appropriate, not as additional application binaries.

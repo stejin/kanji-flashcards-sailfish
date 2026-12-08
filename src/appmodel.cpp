@@ -9,6 +9,7 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QUuid>
+#include <QVector>
 #include <algorithm>
 #include <random>
 
@@ -68,8 +69,13 @@ bool AppModel::initialize(const QString &dictionaryPath, const QString &dataDire
         return fail(tr("Cannot open the dictionary: %1").arg(m_dictionary.lastError().text()));
     QSqlQuery version(m_dictionary);
     if (!version.exec(QStringLiteral("PRAGMA user_version")) || !version.next()
-            || version.value(0).toInt() != 1)
+            || version.value(0).toInt() != 2)
         return fail(tr("Unsupported dictionary version."));
+    QSqlQuery compoundSchema(m_dictionary);
+    if (!compoundSchema.exec(QStringLiteral(
+            "SELECT w.word,w.reading,w.meaning FROM compound_words w "
+            "JOIN kanji_compounds k ON w.id=k.compound_id ORDER BY k.rank LIMIT 0")))
+        return fail(tr("Compound dictionary is missing or damaged. Reinstall the application."));
     QSqlQuery total(m_dictionary);
     if (!total.exec(QStringLiteral("SELECT count(*) FROM kanji")) || !total.next()
             || total.value(0).toInt() == 0)
@@ -148,6 +154,30 @@ QVariantMap AppModel::entry(const QString &literal) const
 QVariantMap AppModel::current() const
 {
     return m_session.isEmpty() ? QVariantMap() : entry(m_session.at(m_position));
+}
+
+QVariantList AppModel::compoundWords(const QString &literal) const
+{
+    QVariantList result;
+    const auto codepoints = literal.toUcs4();
+    if (!m_ready || codepoints.size() != 1)
+        return result;
+    QSqlQuery query(m_dictionary);
+    query.prepare(QStringLiteral(
+        "SELECT w.word,w.reading,w.meaning FROM kanji_compounds k "
+        "JOIN compound_words w ON w.id=k.compound_id "
+        "WHERE k.kanji_id=? ORDER BY k.rank LIMIT 5"));
+    query.addBindValue(uint(codepoints.first()));
+    if (!query.exec())
+        return result;
+    while (query.next()) {
+        QVariantMap item;
+        item.insert(QStringLiteral("word"), query.value(0));
+        item.insert(QStringLiteral("reading"), query.value(1));
+        item.insert(QStringLiteral("meaning"), query.value(2));
+        result.append(item);
+    }
+    return result;
 }
 
 int AppModel::levelMask() const

@@ -14,7 +14,8 @@ add_custom_command(
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tools/convert_dictionary.py"
             "${CMAKE_CURRENT_SOURCE_DIR}/data/source/kanjidic2.xml.gz"
             "${CMAKE_CURRENT_BINARY_DIR}/kanji.sqlite"
-    DEPENDS tools/convert_dictionary.py data/source/kanjidic2.xml.gz
+    DEPENDS tools/convert_dictionary.py tools/compound_dictionary.py
+            data/source/kanjidic2.xml.gz data/source/compounds.json.gz
     VERBATIM)
 add_custom_target(dictionary ALL DEPENDS "${CMAKE_CURRENT_BINARY_DIR}/kanji.sqlite")
 add_executable(test_appmodel tests/test_appmodel.cpp src/appmodel.cpp src/appmodel.h)

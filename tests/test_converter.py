@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from convert_dictionary import ROOT, convert, read_xml, records
+from compound_dictionary import encode_subset, select_compounds
 from refresh_dictionary import subset
 import refresh_dictionary
 
@@ -68,6 +69,12 @@ class ConverterTests(unittest.TestCase):
     def test_refresh_validates_then_replaces_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
+            (root / "data/source").mkdir(parents=True)
+            empty_compounds = select_compounds(
+                b"<JMdict><!-- JMdict created: 2026-12-08 -->"
+                b"<entry><ent_seq>1</ent_seq><r_ele><reb>sun</reb></r_ele>"
+                b"<sense><gloss>sun</gloss></sense></entry></JMdict>", {"日"})
+            (root / "data/source/compounds.json.gz").write_bytes(encode_subset(empty_compounds))
             with patch.object(refresh_dictionary, "ROOT", root), \
                     patch.object(refresh_dictionary, "urlopen",
                                  return_value=BytesIO(gzip.compress(FIXTURE))):

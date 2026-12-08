@@ -74,6 +74,7 @@ public:
     Q_INVOKABLE bool removeFromList(int listId, const QString &literal);
     Q_INVOKABLE bool listContains(int listId, const QString &literal) const;
     Q_INVOKABLE QVariantList listItems(int listId) const;
+    Q_INVOKABLE QVariantList compoundWords(const QString &literal) const;
     Q_INVOKABLE void setLevelEnabled(int level, bool enabled);
 
 signals:

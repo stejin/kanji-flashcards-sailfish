@@ -7,6 +7,8 @@ Page {
     allowedOrientations: Orientation.All
     property bool revealed: false
     property var card: appModel.current
+    property var compoundExamples: revealed && card.literal
+                                   ? appModel.compoundWords(card.literal) : []
     Connections {
         target: appModel
         onSessionChanged: page.revealed = false
@@ -150,9 +152,7 @@ Page {
                 x: Theme.horizontalPageMargin
                 width: parent.width - 2 * x
                 visible: appModel.count > 0
-                text: appModel.position === appModel.count && !appModel.completed
-                      ? qsTr("Swipe left to finish • Swipe right for previous • Tap for details")
-                      : qsTr("Swipe left for next • Swipe right for previous • Tap for details")
+                text: qsTr("Swipe to move through list • Tap for details")
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 font.pixelSize: Theme.fontSizeExtraSmall
@@ -198,6 +198,27 @@ Page {
                     text: (page.card.meaning || qsTr("Not available")).replace(/\r?\n/g, ", ")
                     wrapMode: Text.Wrap
                     textFormat: Text.PlainText
+                }
+                SectionHeader { text: qsTr("Compound words") }
+                Repeater {
+                    model: page.compoundExamples
+                    delegate: Label {
+                        x: Theme.horizontalPageMargin
+                        width: parent.width - 2 * x
+                        text: modelData.word + " • " + modelData.reading + " • " + modelData.meaning
+                        wrapMode: Text.Wrap
+                        textFormat: Text.PlainText
+                        font.pixelSize: Theme.fontSizeSmall
+                    }
+                }
+                Label {
+                    x: Theme.horizontalPageMargin
+                    width: parent.width - 2 * x
+                    visible: page.compoundExamples.length === 0
+                    text: qsTr("No compound examples available")
+                    wrapMode: Text.Wrap
+                    color: Theme.secondaryColor
+                    font.pixelSize: Theme.fontSizeSmall
                 }
             }
             Label {
